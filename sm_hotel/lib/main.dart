@@ -5,6 +5,7 @@ import 'providers/reserva_provider.dart';
 import 'screens/login.dart';
 import 'screens/homeScreen.dart';
 import 'screens/checkout.dart';
+import 'screens/cadastro.dart';  // Importa a tela cadastro
 
 void main() {
   runApp(
@@ -28,8 +29,9 @@ class SMHotelApp extends StatelessWidget {
       initialRoute: '/',
       routes: {
         '/': (context) => const LoginScreen(),
-        '/home': (context) => HomeScreen(),  // Sem const se HomeScreen não for const
+        '/home': (context) => HomeScreen(),
         '/checkout': (context) => const CheckoutScreen(),
+        '/cadastro': (context) => const CadastroScreen(),  // Rota cadastro
       },
     );
   }

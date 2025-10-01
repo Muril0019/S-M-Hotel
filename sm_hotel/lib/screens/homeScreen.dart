@@ -8,7 +8,7 @@ class HomeScreen extends StatelessWidget {
     {'nome': 'Angra dos Reis', 'img': 'assets/images/angra.jpg', 'valord': 384, 'valorp': 70},
     {'nome': 'Jericoacoara', 'img': 'assets/images/jeri.jpg', 'valord': 571, 'valorp': 75},
     {'nome': 'Arraial do Cabo', 'img': 'assets/images/arraial.jpg', 'valord': 534, 'valorp': 65},
-    {'nome': 'Florianópolis', 'img': 'assets/images/florianopolis.jpg', 'valord': 348, 'valorp': 85},
+    {'nome': 'Florianópolis', 'img': 'assets/images/flori.jpg', 'valord': 348, 'valorp': 85},
     {'nome': 'Madri', 'img': 'assets/images/madri.jpg', 'valord': 401, 'valorp': 85},
     {'nome': 'Paris', 'img': 'assets/images/paris.jpg', 'valord': 546, 'valorp': 95},
     {'nome': 'Orlando', 'img': 'assets/images/orlando.jpg', 'valord': 616, 'valorp': 105},
@@ -23,6 +23,15 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('S&M Hotel'),
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.shopping_cart),
+            tooltip: 'Ir para o checkout',
+            onPressed: () {
+              Navigator.pushNamed(context, '/checkout');
+            },
+          ),
+        ],
       ),
       body: ListView.builder(
         itemCount: destinos.length,

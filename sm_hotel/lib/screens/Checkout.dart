@@ -46,7 +46,29 @@ class CheckoutScreen extends StatelessWidget {
                             subtitle: Text(
                               "${r.diarias} diárias, ${r.acompanhantes} acompanhantes\nForma: ${r.formaPagamento}",
                             ),
-                            trailing: Text("R\$ ${r.total}"),
+                            trailing: Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(
+                                  "R\$ ${r.total.toStringAsFixed(2)}",
+                                  style: const TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                IconButton(
+                                  icon: const Icon(Icons.delete, color: Colors.red),
+                                  tooltip: 'Remover reserva',
+                                  onPressed: () {
+                                    reservasProvider.removerReserva(r);
+
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(
+                                        content: Text("Reserva de ${r.destino} removida."),
+                                        duration: const Duration(seconds: 2),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ],
+                            ),
                           ),
                         );
                       },
@@ -54,7 +76,7 @@ class CheckoutScreen extends StatelessWidget {
                   ),
                   const Divider(),
                   Text(
-                    "Total geral a pagar: R\$ $totalGeral",
+                    "Total geral a pagar: R\$ ${totalGeral.toStringAsFixed(2)}",
                     style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 10),

@@ -28,6 +28,12 @@ class ReservaProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  // ✅ Adiciona este método aqui:
+  void removerReserva(Reserva reserva) {
+    _reservas.remove(reserva);
+    notifyListeners();
+  }
+
   void limparReservas() {
     _reservas.clear();
     notifyListeners();
